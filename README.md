@@ -1,4 +1,3 @@
-Off Campus code: KF3Z4N
 # 🛡️ DetectThreatAI
 
 ### AI-Powered Email Threat Detection, Geolocation & Forensic Intelligence Platform
@@ -106,7 +105,7 @@ AI analyzes the collected forensic evidence to provide:
                        │
                        ▼
              Analyst Dashboard
-````
+```
 
 ---
 
@@ -183,6 +182,8 @@ Detect-Threat-AI/
 
 # Local Setup
 
+**Status:** Hackathon investigation prototype. Use only authorized, sanitized or synthetic email data; do not upload confidential messages to third-party services without appropriate permission.
+
 ## 1. Clone
 
 ```bash
@@ -214,6 +215,7 @@ Install dependencies:
 
 ```bash
 pip install -r requirements.txt
+pip install pytest
 ```
 
 Create `.env` using `.env.example` and configure the required API keys and database settings.
@@ -280,8 +282,11 @@ python -m pytest
 
 ```bash
 cd frontend
+npm test
 npm run build
 ```
+
+The frontend test script uses Node.js type stripping; use a compatible Node.js version. Tests and builds have not been rerun for this documentation update.
 
 ---
 
@@ -335,7 +340,7 @@ The platform supports:
 * Processing timestamps
 * Evidence lifecycle/retention handling
 
-API credentials remain on the backend and are not exposed to the frontend.
+Configure external API credentials on the backend only. Keep credentials and sensitive investigation data out of Git history and use sanitized or synthetic email samples for demonstrations.
 
 > Evidence provenance is intended for internal investigative support and does not by itself constitute court-admissible chain of custody.
 
@@ -414,4 +419,3 @@ The platform instead combines **forensic evidence, threat intelligence, infrastr
 
 ---
 
-```
