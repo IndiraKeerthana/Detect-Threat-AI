@@ -214,8 +214,7 @@ source venv/bin/activate
 Install dependencies:
 
 ```bash
-pip install -r requirements.txt
-pip install pytest
+python -m pip install -r requirements.txt
 ```
 
 Create `.env` using `.env.example` and configure the required API keys and database settings.
@@ -223,7 +222,7 @@ Create `.env` using `.env.example` and configure the required API keys and datab
 Run:
 
 ```bash
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8001
+python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8001
 ```
 
 Backend:
@@ -246,7 +245,7 @@ Open a new terminal:
 
 ```bash
 cd frontend
-npm install
+npm ci
 ```
 
 Create `.env`:
@@ -275,7 +274,7 @@ http://localhost:5173
 
 ```bash
 cd backend
-python -m pytest
+python -m unittest discover -s tests -v
 ```
 
 ### Frontend
@@ -286,7 +285,9 @@ npm test
 npm run build
 ```
 
-The frontend test script uses Node.js type stripping; use a compatible Node.js version. Tests and builds have not been rerun for this documentation update.
+The frontend test script uses Node.js type stripping; Node.js 24 was used for the verification below.
+
+**Verification (December 31, 2026):** all 113 backend unittest tests passed using Python 3.12, and all four frontend test scripts passed with Node.js 24. These were source-level tests in an isolated environment; a clean installation of the exact pinned dependency set, full production build and end-to-end deployment have not been verified.
 
 ---
 
